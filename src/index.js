@@ -35,10 +35,25 @@ connectDB();
 // 6️Middleware
 const corsOrigin = process.env.CORS_ORIGIN
   ? process.env.CORS_ORIGIN.split(',')
-  : '*';
+  : [];
 
 app.use(cors({
-  origin: corsOrigin,
+  origin: (origin, callback) => {
+    // Allow requests with no origin (like mobile apps or curl requests)
+    if (!origin) return callback(null, true);
+
+    // If no specific origins defined in env, allow all (dynamic reflection)
+    if (corsOrigin.length === 0) return callback(null, true);
+
+    if (corsOrigin.indexOf(origin) !== -1) {
+      callback(null, true);
+    } else {
+      // Optional: For this user debug case, we might want to be permissive even if env is set but fails match
+      // But adhering to the env var is safer.
+      // If the user hasn't set the var, corsOrigin is [], so it hits the allow all above.
+      callback(new Error('Not allowed by CORS'));
+    }
+  },
   credentials: true,
 }));
 
