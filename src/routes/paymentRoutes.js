@@ -277,8 +277,8 @@ router.post("/chapa/init", verifyToken, async (req, res) => {
       first_name: firstName,
       last_name: lastName,
       tx_ref,
-      callback_url: `${process.env.FRONTEND_URL || 'http://localhost:5173'}/payment-success?tx_ref=${tx_ref}`,
-      return_url: `${process.env.FRONTEND_URL || 'http://localhost:5173'}/payment-success?tx_ref=${tx_ref}`,
+      callback_url: `${process.env.FRONTEND_URL || 'https://farmerfrontend.vercel.app/'}/payment-success?tx_ref=${tx_ref}`,
+      return_url: `${process.env.FRONTEND_URL || 'https://farmerfrontend.vercel.app/'}/payment-success?tx_ref=${tx_ref}`,
       customization: {
         title: "Order Payment",
         description: description,
